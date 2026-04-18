@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Archivist - Mini Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="terminal">
+    <div id="auth-container">
+        <div id="login-screen">
+            <header>SISTEMA DE ACESSO</header>
+            <h2>ENTRAR</h2>
+            <div class="options-grid">
+                <input type="text" id="login-user" placeholder="NOME DO AGENTE..." class="custom-input">
+                <input type="password" id="login-pass" placeholder="CÓDIGO DE ACESSO..." class="custom-input">
+                <button onclick="login()">INICIAR SESSÃO</button>
+                <p class="toggle-text">Não tem acesso? <a href="#" onclick="toggleAuth()">Criar Registro</a></p>
+            </div>
+        </div>
+
+        <div id="register-screen" class="hidden">
+            <header>CENTRO DE RECRUTAMENTO</header>
+            <h2>NOVO REGISTRO</h2>
+            <div class="options-grid">
+                <input type="text" id="reg-user" placeholder="DEFINIR NOME..." class="custom-input">
+                <input type="password" id="reg-pass" placeholder="DEFINIR CÓDIGO..." class="custom-input">
+                <button onclick="cadastrar()" class="btn-reg">REGISTRAR AGENTE</button>
+                <p class="toggle-text">Já possui registro? <a href="#" onclick="toggleAuth()">Voltar ao Login</a></p>
+            </div>
+        </div>
+        <p id="auth-error" class="hidden error-msg"></p>
+    </div>
+
+    <div id="main-content" class="hidden">
+        <header>
+            <span class="status">AGENTE: <span id="agent-name">---</span></span>
+            <span id="score">ACERTOS: 0</span>
+        </header>
+
+        <div id="menu-temas">
+            <h2>SELECIONE O BANCO DE DADOS:</h2>
+            <div class="options-grid">
+                <button onclick="iniciarJogo('jujutsu')">DOMÍNIO JUJUTSU</button>
+                <button onclick="iniciarJogo('webdev')">ARQUIVOS WEB DEV</button>
+                <button onclick="iniciarJogo('geral')">CONHECIMENTOS GERAIS</button>
+            </div>
+            <div id="ranking-container">
+    <h3 style="color: var(--secondary); font-size: 0.9rem; margin-bottom: 10px;">🏆 TOP AGENTES:</h3>
+    <ul id="ranking-lista" style="list-style: none; padding: 0; font-size: 0.8rem; color: #aaa;">
+        </ul>
+</div>
+        </div>
+
+        <div id="game-container" class="hidden">
+            <h2 id="pergunta">Carregando...</h2>
+            <div id="opcoes" class="options-grid"></div>
+        </div>
+
+        <div id="wiki-card" class="hidden">
+            <h3 id="wiki-titulo">ARQUIVO DESBLOQUEADO</h3>
+            <p id="wiki-texto"></p>
+            <button onclick="proximaPergunta()">Próximo Arquivo >></button>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
